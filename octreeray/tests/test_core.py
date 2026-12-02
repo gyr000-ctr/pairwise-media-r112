@@ -17,7 +17,7 @@ def _o():
 CASES = [
     ("insert", lambda: isinstance(_o().insert((1.0, 1.0, 1.0)), bool)),
     ("intersect", lambda: (_o().insert((1.0, 1.0, 1.0)), isinstance(_o().intersect((0.0, 0.0, 0.0), (1.0, 0.0, 0.0)), (float, type(None))))[1]),
-    ("hit", lambda: (_o().insert((1.0, 1.0, 1.0)), _o().intersect((2.0, 1.0, 1.0), (-1.0, 0.0, 0.0)) is not None)[1]),
+    ("hit", lambda: (lambda t: (t.insert((1.0, 1.0, 1.0)), t.intersect((2.0, 1.0, 1.0), (-1.0, 0.0, 0.0)) is not None)[1])(_o())),
     ("miss", lambda: (_o().insert((1.0, 1.0, 1.0)), _o().intersect((0.0, 5.0, 5.0), (0.0, 1.0, 0.0)) is None)[1]),
     ("visited", lambda: (_o().insert((1.0, 1.0, 1.0)), _o().intersect((2.0, 1.0, 1.0), (-1.0, 0.0, 0.0)), _o().visited() >= 0)[2]),
     ("bad_size", lambda: _raises(lambda: octreeray.OctreeRay(0.0, 3))),
