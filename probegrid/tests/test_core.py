@@ -18,7 +18,7 @@ def _p():
 CASES = [
     ("set", lambda: isinstance(_p().set(0, 0, 0, 1.0), bool)),
     ("sample", lambda: (_p().set(0, 0, 0, 1.0), isinstance(_p().sample((0.0, 0.0, 0.0)), float))[1]),
-    ("corner", lambda: (_p().set(0, 0, 0, 2.0), abs(_p().sample((0.0, 0.0, 0.0)) - 2.0))[2] < 1e-9),
+    ("corner", lambda: (lambda g: (g.set(0, 0, 0, 2.0), abs(g.sample((0.0, 0.0, 0.0)) - 2.0) < 1e-9)[1])(_p())),
     ("weights", lambda: abs(sum(_p().weights((0.2, 0.3, 0.4))) - 1.0) < 1e-12),
     ("clamp", lambda: (_p().set(1, 1, 1, 3.0), isinstance(_p().sample((9.0, 9.0, 9.0)), float))[1]),
     ("leak", lambda: isinstance(_p().leak_suppressed((0.5, 0.5, 0.5)), list)),
